@@ -1,0 +1,85 @@
+[
+  {
+    "id": "usr_rohan_developer",
+    "name": "Rohan Verma",
+    "email": "rohan.verma@gmail.com",
+    "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=Rohan%20Verma&backgroundColor=4285F4",
+    "provider": "google",
+    "google": {
+      "email": "rohan.verma@gmail.com",
+      "name": "Rohan Verma",
+      "verified": true,
+      "linkedAt": "2026-10-30T06:04:36.061Z",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=Rohan%20Verma&backgroundColor=4285F4"
+    },
+    "github": {
+      "username": "rohan-developer",
+      "name": "rohan-developer",
+      "avatar": "https://avatars.githubusercontent.com/u/106337677?v=4",
+      "verified": true,
+      "linkedAt": "2026-10-30T05:54:38.951Z"
+    },
+    "role": "developer",
+    "createdAt": "2026-10-30T05:54:38.951Z",
+    "lastLoginAt": "2026-10-30T06:04:36.061Z"
+  },
+  {
+    "id": "usr_1793340283375_tq3g",
+    "name": "My Real Account",
+    "email": "myrealaccount@gmail.com",
+    "avatar": "https://lh3.googleusercontent.com/a/sample_avatar",
+    "provider": "google",
+    "google": {
+      "email": "myrealaccount@gmail.com",
+      "name": "My Real Account",
+      "avatar": "https://lh3.googleusercontent.com/a/sample_avatar",
+      "verified": true,
+      "linkedAt": "2026-10-30T06:04:43.375Z"
+    },
+    "github": null,
+    "role": "creator",
+    "createdAt": "2026-10-30T06:04:43.375Z",
+    "lastLoginAt": "2026-10-30T06:04:43.375Z"
+  },
+  {
+    "id": "usr_1793343107265_2y6j",
+    "name": "Rohan Kumar Chaudhry",
+    "email": "rohankumarchaudhry550@gmail.com",
+    "avatar": "https://avatars.githubusercontent.com/u/251700721?v=4",
+    "provider": "google",
+    "google": {
+      "email": "rohankumarchaudhry550@gmail.com",
+      "name": "Rohan Kumar Chaudhry",
+      "avatar": "https://avatars.githubusercontent.com/u/251700721?v=4",
+      "verified": true,
+      "linkedAt": "2026-10-30T06:51:47.265Z"
+    },
+    "github": null,
+    "role": "creator",
+    "createdAt": "2026-10-30T06:51:47.265Z",
+    "lastLoginAt": "2026-10-30T06:51:47.265Z"
+  },
+  {
+    "id": "usr_1797142421725_51wb",
+    "name": "rohan-developer",
+    "email": "rohan-developer@users.noreply.github.com",
+    "avatar": "https://avatars.githubusercontent.com/u/106337677?v=4",
+    "provider": "github",
+    "google": null,
+    "github": {
+      "username": "rohan-developer",
+      "name": "rohan-developer",
+      "email": "rohan-developer@users.noreply.github.com",
+      "avatar": "https://avatars.githubusercontent.com/u/106337677?v=4",
+      "bio": "GitHub Developer",
+      "publicRepos": 0,
+      "followers": 0,
+      "htmlUrl": "https://github.com/rohan-developer",
+      "tokenConfigured": false,
+      "linkedAt": "2026-12-13T06:13:41.725Z"
+    },
+    "role": "creator",
+    "createdAt": "2026-12-13T06:13:41.725Z",
+    "lastLoginAt": "2026-12-13T06:13:41.725Z"
+  }
+]

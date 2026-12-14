@@ -1,0 +1,188 @@
+{
+  "tokens": 100,
+  "maxTokens": 100,
+  "tier": "free",
+  "startDate": 1793336780000,
+  "lastRefillTime": 1793336780000,
+  "currentDay": 1,
+  "totalFreeDays": 5,
+  "isTrialExpired": false,
+  "history": [
+    {
+      "id": "tx_initial",
+      "timestamp": 1793336780000,
+      "type": "initial_grant",
+      "amount": 100,
+      "balanceAfter": 100,
+      "description": "Welcome to Veyqora: Day 1/5 Free 100 Tokens Granted"
+    }
+  ],
+  "users": {
+    "default": {
+      "userId": "default",
+      "tokens": 70,
+      "maxTokens": 100,
+      "tier": "free",
+      "startDate": 1793336780000,
+      "lastRefillTime": 1793336780000,
+      "currentDay": 5,
+      "totalFreeDays": 5,
+      "isTrialExpired": true,
+      "history": [
+        {
+          "id": "tx_1797142800475",
+          "timestamp": 1797142800475,
+          "type": "deduction",
+          "amount": 15,
+          "balanceAfter": 70,
+          "description": "Used 15 tokens for Complex App Synthesis"
+        },
+        {
+          "id": "tx_1793373671852",
+          "timestamp": 1793373671852,
+          "type": "deduction",
+          "amount": 15,
+          "balanceAfter": 85,
+          "description": "Used 15 tokens for Complex App Synthesis"
+        },
+        {
+          "id": "tx_initial",
+          "timestamp": 1793336780000,
+          "type": "initial_grant",
+          "amount": 100,
+          "balanceAfter": 100,
+          "description": "Welcome to Veyqora: Day 1/5 Free 100 Tokens Granted"
+        }
+      ]
+    },
+    "usr_tester_99": {
+      "userId": "usr_tester_99",
+      "tokens": 100,
+      "maxTokens": 100,
+      "tier": "free",
+      "startDate": 1793339678827,
+      "lastRefillTime": 1793339678827,
+      "currentDay": 1,
+      "totalFreeDays": 5,
+      "isTrialExpired": false,
+      "history": [
+        {
+          "id": "tx_1793339678827",
+          "timestamp": 1793339678827,
+          "type": "initial_grant",
+          "amount": 100,
+          "balanceAfter": 100,
+          "description": "Welcome to Veyqora: Day 1/5 Free 100 Tokens Granted"
+        }
+      ]
+    },
+    "usr_rohan_developer": {
+      "userId": "usr_rohan_developer",
+      "tokens": 100,
+      "maxTokens": 100,
+      "tier": "free",
+      "startDate": 1793339994861,
+      "lastRefillTime": 1793339994861,
+      "currentDay": 1,
+      "totalFreeDays": 5,
+      "isTrialExpired": false,
+      "history": [
+        {
+          "id": "tx_1793339994861",
+          "timestamp": 1793339994861,
+          "type": "initial_grant",
+          "amount": 100,
+          "balanceAfter": 100,
+          "description": "Welcome to Veyqora: Day 1/5 Free 100 Tokens Granted"
+        }
+      ]
+    },
+    "usr_1793343107265_2y6j": {
+      "userId": "usr_1793343107265_2y6j",
+      "tokens": 100,
+      "maxTokens": 100,
+      "tier": "free",
+      "startDate": 1793343125413,
+      "lastRefillTime": 1793343125413,
+      "currentDay": 1,
+      "totalFreeDays": 5,
+      "isTrialExpired": false,
+      "history": [
+        {
+          "id": "tx_1793343125413",
+          "timestamp": 1793343125413,
+          "type": "initial_grant",
+          "amount": 100,
+          "balanceAfter": 100,
+          "description": "Welcome to Veyqora: Day 1/5 Free 100 Tokens Granted"
+        }
+      ]
+    },
+    "guest_mxlpa4mj_jdagwr": {
+      "userId": "guest_mxlpa4mj_jdagwr",
+      "tokens": 100,
+      "maxTokens": 100,
+      "tier": "free",
+      "startDate": 1797157680264,
+      "lastRefillTime": 1797157680264,
+      "currentDay": 1,
+      "totalFreeDays": 5,
+      "isTrialExpired": false,
+      "history": [
+        {
+          "id": "tx_1797157680264",
+          "timestamp": 1797157680264,
+          "type": "initial_grant",
+          "amount": 100,
+          "balanceAfter": 100,
+          "description": "Welcome to Veyqora: Day 1/5 Free 100 Tokens Granted"
+        }
+      ]
+    },
+    "guest_mxlpcnmc_thxrtu": {
+      "userId": "guest_mxlpcnmc_thxrtu",
+      "tokens": 60,
+      "maxTokens": 100,
+      "tier": "free",
+      "startDate": 1797157797794,
+      "lastRefillTime": 1797254361864,
+      "currentDay": 2,
+      "totalFreeDays": 5,
+      "isTrialExpired": false,
+      "history": [
+        {
+          "id": "tx_1797254477537",
+          "timestamp": 1797254477537,
+          "type": "deduction",
+          "amount": 25,
+          "balanceAfter": 60,
+          "description": "Used 25 tokens for Headless Gradle APK Compilation (VoltCharge EV Hub)"
+        },
+        {
+          "id": "tx_1797254453999",
+          "timestamp": 1797254453999,
+          "type": "deduction",
+          "amount": 15,
+          "balanceAfter": 85,
+          "description": "Used 15 tokens for App Synthesis (Develop a contractor and freelancer invo)"
+        },
+        {
+          "id": "tx_1797254361864_autorefill",
+          "timestamp": 1797254361864,
+          "type": "auto_refill",
+          "amount": 100,
+          "balanceAfter": 100,
+          "description": "24-Hour Auto-Refill: 100 Free Tokens Granted (Day 2/5)"
+        },
+        {
+          "id": "tx_1797157797794",
+          "timestamp": 1797157797794,
+          "type": "initial_grant",
+          "amount": 100,
+          "balanceAfter": 100,
+          "description": "Welcome to Veyqora: Day 1/5 Free 100 Tokens Granted"
+        }
+      ]
+    }
+  }
+}

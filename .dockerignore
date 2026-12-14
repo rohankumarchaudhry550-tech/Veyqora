@@ -1,0 +1,13 @@
+node_modules
+client/node_modules
+server/node_modules
+client/dist
+base_engine/build
+base_engine/.dart_tool
+base_engine/.gradle
+.git
+*.pdf
+*.pptx
+.env
+server/.env
+server/data/.session_secret

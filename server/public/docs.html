@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veyqora REST API & Multi-Agent Engine Documentation</title>
+  <link rel="icon" type="image/png" href="/veyqora-icon.png">
+  <style>
+    :root {
+      --bg: #0F172A;
+      --card: #1E293B;
+      --border: #334155;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --primary: #6366F1;
+      --accent: #10B981;
+      --amber: #F59E0B;
+      --rose: #F43F5E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 40px 24px; line-height: 1.6; }
+    .container { max-width: 1040px; margin: 0 auto; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-badge { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #4F46E5, #9333EA); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; color: white; }
+    h1 { font-size: 24px; font-weight: 800; color: #FFF; }
+    .sub { color: var(--muted); font-size: 13px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 9999px; font-size: 11px; font-weight: 700; background: rgba(16, 185, 129, 0.15); color: var(--accent); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .section-title { font-size: 14px; font-weight: 800; color: #818CF8; text-transform: uppercase; letter-spacing: 0.05em; margin: 32px 0 16px; }
+    .route-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .route-card:hover { border-color: #6366F1; }
+    .route-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+    .route-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; color: #FFF; display: flex; align-items: center; gap: 10px; }
+    .method { padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 900; }
+    .get { background: rgba(16, 185, 129, 0.2); color: #34D399; }
+    .post { background: rgba(99, 102, 241, 0.2); color: #818CF8; }
+    .put { background: rgba(245, 158, 11, 0.2); color: #FBBF24; }
+    .delete { background: rgba(244, 63, 94, 0.2); color: #FB7185; }
+    .desc { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .meta { font-size: 11px; color: #64748B; font-family: monospace; background: rgba(0,0,0,0.25); padding: 6px 12px; border-radius: 8px; display: inline-block; }
+    .btn-try { background: #4F46E5; color: white; padding: 6px 14px; border-radius: 8px; font-size: 11px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; border: none; cursor: pointer; }
+    .btn-try:hover { background: #4338CA; }
+    footer { margin-top: 48px; border-top: 1px solid var(--border); padding-top: 24px; text-align: center; color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-badge">V</div>
+        <div>
+          <h1>Veyqora REST API Engine</h1>
+          <div class="sub">Production Backend Architecture for Prompt-to-Android 15 Studio</div>
+        </div>
+      </div>
+      <div class="badge">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: #10B981; display: inline-block;"></span>
+        Operational • Node.js Express 4.21
+      </div>
+    </header>
+
+    <!-- 1. Authentication -->
+    <div class="section-title">1. Authentication & Social Identity</div>
+    
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method post">POST</span> /api/auth/google/verify</div>
+        <a href="javascript:void(0)" class="btn-try" onclick="testRoute('/api/auth/google/verify', 'POST', { email: 'rohan.verma@gmail.com', name: 'Rohan Verma' })">Test Payload</a>
+      </div>
+      <div class="desc">Verifies Google Account credentials, issues avatar and verified OAuth profile.</div>
+      <div class="meta">Body: { "email": "user@gmail.com", "name": "User Name" }</div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method post">POST</span> /api/auth/github/verify</div>
+        <a href="javascript:void(0)" class="btn-try" onclick="testRoute('/api/auth/github/verify', 'POST', { username: 'rohan-developer' })">Test Payload</a>
+      </div>
+      <div class="desc">Verifies GitHub handle or Personal Access Token against official GitHub REST API v3.</div>
+      <div class="meta">Body: { "username": "rohan-developer" } OR { "token": "ghp_..." }</div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method post">POST</span> /api/auth/login</div>
+      </div>
+      <div class="desc">Generic session login or account registration with token issuance.</div>
+      <div class="meta">Body: { "email": "...", "name": "...", "provider": "..." }</div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method get">GET</span> /api/auth/me</div>
+        <a href="/api/auth/me" target="_blank" class="btn-try">GET View</a>
+      </div>
+      <div class="desc">Returns current active authenticated user session.</div>
+    </div>
+
+    <!-- 2. Token Vault -->
+    <div class="section-title">2. Token Economy & Subscriptions (Multi-Tenant)</div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method get">GET</span> /api/tokens/balance</div>
+        <a href="/api/tokens/balance" target="_blank" class="btn-try">View Balance</a>
+      </div>
+      <div class="desc">Fetches 100 Free Starter Tokens, 24h countdown timer, Day 1/5 status, task rates, and top-up packs.</div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method post">POST</span> /api/tokens/consume</div>
+      </div>
+      <div class="desc">Deducts tokens for tasks (quickEdit: 5, standardSynthesis: 10, complexSynthesis: 15, buildApk: 25). Returns HTTP 402 if balance is exhausted.</div>
+      <div class="meta">Body: { "amount": 10, "action": "standardSynthesis", "details": "My App" }</div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method post">POST</span> /api/tokens/refill</div>
+      </div>
+      <div class="desc">Triggers 24-hour daily free refill (100 tokens granted per 24 hours, up to 5 days).</div>
+      <div class="meta">Body: { "force": false }</div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method post">POST</span> /api/tokens/topup</div>
+      </div>
+      <div class="desc">Credits Top-Up token packs (₹49 -> 300 up to ₹799 -> 10,000 tokens).</div>
+      <div class="meta">Body: { "packId": "topup_49", "paymentId": "pay_..." }</div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method post">POST</span> /api/tokens/subscribe</div>
+      </div>
+      <div class="desc">Activates Pro Builder Subscription (₹799/month -> 10,000 tokens).</div>
+    </div>
+
+    <!-- 3. Dynamic App Database -->
+    <div class="section-title">3. Dynamic Reactive App Database (Live CRUD)</div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method get">GET</span> /api/v1/apps/:appId/items</div>
+        <a href="/api/v1/apps/latest/items" target="_blank" class="btn-try">View Items</a>
+      </div>
+      <div class="desc">Fetches live catalog items for any generated app with search (?q=) and category filtering.</div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method post">POST</span> /api/v1/apps/:appId/items</div>
+      </div>
+      <div class="desc">Creates a new catalog item directly into the app's persistent database.</div>
+      <div class="meta">Body: { "name": "Item Name", "price": "$19.99", "category": "Featured" }</div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method post">POST</span> /api/v1/apps/:appId/orders</div>
+      </div>
+      <div class="desc">Places customer order, calculates tax, promo discount ('VEYQORA'), delivery fee, and generates tracking ETA.</div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method get">GET</span> /api/v1/apps/:appId/stats</div>
+        <a href="/api/v1/apps/latest/stats" target="_blank" class="btn-try">View Stats</a>
+      </div>
+      <div class="desc">Live application analytics: Gross Merchandise Value, total orders, catalog size, average price.</div>
+    </div>
+
+    <!-- 4. APK Compilation -->
+    <div class="section-title">4. Real-time Android APK Compilation</div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method post">POST</span> /api/build</div>
+      </div>
+      <div class="desc">Initiates Android APK compilation pipeline. Generates buildId for real-time SSE streaming.</div>
+      <div class="meta">Body: { "appName": "AppName", "flutterCode": "..." }</div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method get">GET</span> /api/build/stream/:buildId</div>
+      </div>
+      <div class="desc">Server-Sent Events (SSE) terminal log stream emitting real-time Gradle compilation progress and final QR Code.</div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method get">GET</span> /api/download/:buildId/:fileName</div>
+      </div>
+      <div class="desc">Direct binary download of compiled Android .apk file.</div>
+    </div>
+
+    <!-- 5. Platform Telemetry -->
+    <div class="section-title">5. Platform Services & Multi-Agent Mesh</div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method get">GET</span> /api/ai/agents</div>
+        <a href="/api/ai/agents" target="_blank" class="btn-try">View Mesh</a>
+      </div>
+      <div class="desc">Lists all 4 Autonomous AI Agents: Architect, Designer, Flutter Coder, Compiler QA.</div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-header">
+        <div class="route-path"><span class="method get">GET</span> /api/health</div>
+        <a href="/api/health" target="_blank" class="btn-try">Health Check</a>
+      </div>
+      <div class="desc">System health check, uptime, memory, and engine capabilities.</div>
+    </div>
+
+    <footer>
+      Veyqora Autonomous Engineering Platform • All Systems Operational
+    </footer>
+  </div>
+
+  <script>
+    async function testRoute(url, method, body) {
+      try {
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        alert(`Response (${res.status}):\n` + JSON.stringify(data, null, 2));
+      } catch (err) {
+        alert('Request failed: ' + err.message);
+      }
+    }
+  </script>
+</body>
+</html>

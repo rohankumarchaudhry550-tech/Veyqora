@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build outputs
+client/dist/
+base_engine/build/
+base_engine/.dart_tool/
+base_engine/.gradle/
+base_engine/.idea/
+*.apk
+server/public/downloads/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+server/.env
+client/.env
+server/data/.session_secret
+server/data/payment_orders.json
+server/data/contacts.json
+
+# OS / Logs
+.DS_Store
+Thumbs.db
+*.log

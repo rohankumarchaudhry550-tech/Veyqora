@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-[#F8FAFC] text-slate-800 font-sans antialiased;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    border: none;
+  }
+}
+
+/* Custom sleek light scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Phone simulator scrollable track */
+.phone-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+.phone-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.phone-scroll::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+.phone-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Hide scrollbars for carousels & chip rows */
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar,
+.scrollbar-none {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Canvas Studio Viewport Background */
+.canvas-grid {
+  background-color: #F8FAFC;
+  position: relative;
+}
+
+/* Device Shadows & Photorealistic Hardware Styling */
+.chassis-shadow {
+  box-shadow: 
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.22),
+    0 4px 6px -1px rgba(0, 0, 0, 0.32),
+    0 20px 40px -8px rgba(0, 0, 0, 0.42),
+    0 50px 90px -15px rgba(15, 23, 42, 0.38);
+}
+
+.phone-glass-glare {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.05) 24%,
+    rgba(255, 255, 255, 0.0) 48%,
+    rgba(255, 255, 255, 0.02) 72%,
+    rgba(255, 255, 255, 0.0) 100%
+  );
+}
+
+.phone-lens-reflection {
+  background: radial-gradient(circle at 35% 35%, #293b63 0%, #0d1428 55%, #04060d 100%);
+}
+
+.speaker-earpiece {
+  background: #090a0f;
+  box-shadow: inset 0 1px 1.5px rgba(0, 0, 0, 0.9), 0 0.5px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Smooth Aurora Orb Keyframes */
+@keyframes floating-orb {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(-40px, 60px) scale(1.12);
+  }
+  100% {
+    transform: translate(30px, -40px) scale(0.95);
+  }
+}
+
+@keyframes floating-orb-rev {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(50px, -40px) scale(1.08);
+  }
+  100% {
+    transform: translate(-30px, 50px) scale(0.92);
+  }
+}
+
+@keyframes gradient-pan {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animated-gradient-text {
+  background-size: 200% auto;
+  animation: gradient-pan 6s ease infinite;
+}
+
+/* Custom Cursor Global Aesthetics */
+body.custom-cursor-enabled,
+body.custom-cursor-enabled button,
+body.custom-cursor-enabled a,
+body.custom-cursor-enabled [role="button"],
+body.custom-cursor-enabled .cursor-pointer {
+  cursor: none !important;
+}
+
+body.custom-cursor-enabled input,
+body.custom-cursor-enabled textarea {
+  cursor: text !important;
+}
+
+/* Ultra-smooth Spring Easing & Modern Fluid Mobile Animations */
+.ease-spring {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pageSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-page-slide-in {
+  animation: pageSlideUp 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes smoothCrossfade {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
+  }
+}
+
+.animate-smooth-crossfade {
+  animation: smoothCrossfade 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Audio Waveform Equalizer Keyframes */
+@keyframes eqBar1 {
+  0%, 100% { height: 3px; }
+  50% { height: 12px; }
+}
+@keyframes eqBar2 {
+  0%, 100% { height: 11px; }
+  50% { height: 4px; }
+}
+@keyframes eqBar3 {
+  0%, 100% { height: 5px; }
+  50% { height: 13px; }
+}
+
+.animate-eq-1 {
+  animation: eqBar1 0.7s ease-in-out infinite alternate;
+}
+.animate-eq-2 {
+  animation: eqBar2 0.85s ease-in-out infinite alternate;
+}
+.animate-eq-3 {
+  animation: eqBar3 0.6s ease-in-out infinite alternate;
+}
+
+/* Luxury Glass Sheen Overlay */
+.phone-glass-sheen {
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.12) 38%,
+    rgba(255, 255, 255, 0.02) 50%,
+    transparent 70%
+  );
+}
+
+/* Vibe Coding Futuristic Glow & Terminal Utilities */
+.vibe-glow-box {
+  position: relative;
+}
+.vibe-glow-box::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.5), rgba(168, 85, 247, 0.5), rgba(20, 184, 166, 0.5));
+  z-index: -1;
+  opacity: 0.6;
+  filter: blur(8px);
+  transition: opacity 0.3s ease;
+}
+.vibe-glow-box:hover::before {
+  opacity: 0.9;
+  filter: blur(12px);
+}
+
+@keyframes terminalBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  background: #38bdf8;
+  vertical-align: middle;
+  margin-left: 2px;
+  animation: terminalBlink 1s infinite;
+}
+
+@keyframes vibeBadgeShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.vibe-badge-shimmer {
+  background: linear-gradient(90deg, #6366f1, #a855f7, #06b6d4, #6366f1);
+  background-size: 200% auto;
+  animation: vibeBadgeShimmer 4s linear infinite;
+}
+
+/* Fluid Page Scroll & Smooth Entrance Reveal Animations */
+html {
+  scroll-behavior: smooth;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+.delay-75 { transition-delay: 75ms; }
+.delay-150 { transition-delay: 150ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+
